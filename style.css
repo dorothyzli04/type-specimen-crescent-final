@@ -640,6 +640,8 @@ body{
     color: #231f20;
     text-align: center;
 
+    text-transform: uppercase;
+
     z-index: 11;
 
     font-variation-settings: "MOON" 0;
