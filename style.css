@@ -1,0 +1,913 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+
+    font-family: "Crescent";
+    src: url("CRESCENTVF.ttf") format("truetype");
+
+}
+
+body{
+
+    font-family: Crescent;
+    font-size: 30px;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #f06a5f, #f4af8a);
+}
+
+.scroll-container {
+    
+    /* vw means viewport width so 100vw = 100% of the visible browser width, making window as wide as the browser screen */
+    /* vh mean viewport height so 100vh = 100% of the visible browser height, making all my assets fill the screen vertically */
+    /* overflow-x: auto allows horizontal scrolling if my assets exceeds the viewport width */
+    /* overflow-y: hidden prevents verticall scrolling */
+    width: 100vw; 
+    height: 100vh;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* .cloud-container {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+} */
+
+.roadview {
+    width: 3000px;
+    height: 100vh;
+    position: relative;
+}
+
+.background {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.this-way-sign {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.this-way-sign-lights {
+    position: absolute;
+    width: auto;
+    left: 21.73vh;
+    top: 12.7vh;
+    height: 16.79vh;
+    pointer-events: none;
+    animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes sign-lightFlash {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.tree-one {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.tree-one-leaves {
+    position: absolute;
+    width: auto;
+    height: 17vh;
+    left: 62vh;
+    top: 40vh;
+    pointer-events: none;
+    transform-origin: 50% 90%;
+    animation: tree-sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes tree-sway {
+    from {
+        transform: rotate(-4deg);
+    }
+
+    to {
+        transform: rotate(4deg);
+    }
+}
+
+.cloud-one {
+    position: absolute;
+    height: 12vh;
+    left: 50vh;
+    top: 8vh;
+    pointer-events: none;
+    animation: cloud-oneDrift 60s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-oneDrift {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-500px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.cloud-two {
+    position: absolute;
+    height: 14vh;
+    left: 78vh;
+    top: 12vh;
+    pointer-events: none;
+    animation: cloud-twoDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-twoDrift {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-100px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.description-sign {
+    position: absolute;
+    width: auto;
+    height: 100vh; 
+    pointer-events: none;
+}
+
+.description-sign-lights {
+    position: absolute;
+    width: auto;
+    left: 112.34vh;
+    top: 12.21vh;
+    height: 64.01vh; 
+    pointer-events: none;
+    animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
+}
+
+.crescent-title {
+    font-size: 10vh;
+    color:#597eea;
+    -webkit-text-stroke: 1px #231f20;
+    text-shadow: -5px 3px 0px #231f20;
+
+    position: absolute;
+    left: 196.8vh;
+    top: 11vh;
+    width: 600px;
+
+    font-variation-settings: "MOON" 0;
+
+	animation-name: font-animation;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-timing-function: ease-in-out;
+	animation-direction: alternate;
+}
+
+@keyframes font-animation {
+	0% {
+		font-variation-settings: "MOON" 0;
+	}
+
+	50% {
+		font-variation-settings: "MOON" 300;
+	}
+
+	100% {
+		font-variation-settings: "MOON" 0; 
+	}
+}
+
+.ufo {
+    position: absolute;
+    width: auto;
+    height: 23vh;
+    left: 293.8vh;
+    top: 5.1vh;
+    z-index: 4;
+    cursor: pointer;
+}
+
+.ufo-light {
+    position: absolute;
+    width: auto;
+    left: 297.06vh;
+    top: 22.18vh;
+    height: 55.8vh;
+    opacity: 1;
+    z-index: 5;
+    pointer-events: none;
+    animation: ufo-lightFlash 0.8s ease-in-out infinite alternate;
+}
+
+.cow {
+    position: absolute;
+    width: auto;
+    left: 301.67vh;
+    top: 60.29vh;
+    height: 15.56vh;
+    z-index: 6;
+    pointer-events: none;
+    animation: cowFloat 5s ease-in-out infinite;
+    animation-play-state: paused;
+}
+
+@keyframes ufo-lightFlash {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* ~ selects the element that comes after the ufo, doesn't have to be right after */
+.ufo:hover ~ .cow {
+    /* animation: cowFloat 5s ease-in-out infinite; */
+    animation-play-state: running;
+}
+
+@keyframes cowFloat {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-200px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.cloud-three {
+    position: absolute;
+    height: 16vh;
+    left: 347vh;
+    top: 20vh;
+    pointer-events: none;
+    animation: cloud-threeDrift 30s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-threeDrift {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-500px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.menu-billboard {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.menu-billboard-lights {
+    position: absolute;
+    width: auto;
+    left: 395.3vh;
+    top: 12.91vh;
+    height: 54.45vh;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.menu-sign {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.menu-sign-lights {
+    position: absolute;
+    width: auto;
+    left: 376.39vh;
+    top: 46.28vh;
+    height: 32.6vh;
+    pointer-events: none;
+    animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
+}
+
+.roadview:has(.alphabet span:hover) .menu-billboard-lights {
+    opacity: 1;
+}
+
+.alphabet {
+
+    font-size: 7.2vh;
+    color: #f4e2e1;
+    -webkit-text-stroke: 1px #231f20;
+    text-shadow: -5px 3px 0px #231f20;
+
+    position: absolute;
+    left: 453.7vh;
+    top: 22.8vh;
+    width: 600px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    font-variation-settings: "MOON" 0;
+}
+
+.alphabet span {
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.alphabet span:hover {
+    transform: scale(1.3);
+    color: #54d1d7;
+
+	animation-name: font-animation;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-timing-function: ease-in-out;
+	animation-direction: alternate;
+}
+
+.food-display {
+    position: absolute;
+    width: auto;
+    height: 100vh; 
+    pointer-events: none;
+    z-index: 20;
+}
+
+.food-item {
+    display: none;
+}
+
+.food-item.active {
+    display: flex;
+}
+
+.food-item img {
+    position: absolute;
+    width: auto;
+
+    animation: food-appear 0.8s ease-in-out;
+}
+
+/* each food cropped to its artwork */
+.food-a img {
+    left: 405.47vh;
+    top: 29.98vh;
+    height: 26.51vh;
+}
+
+.food-b img {
+    left: 405.39vh;
+    top: 28.64vh;
+    height: 27.9vh;
+}
+
+.food-c img {
+    left: 406.37vh;
+    top: 30.07vh;
+    height: 26.43vh;
+}
+
+.food-d img {
+    left: 406.0vh;
+    top: 27.66vh;
+    height: 28.84vh;
+}
+
+.food-e img {
+    left: 403.76vh;
+    top: 28.96vh;
+    height: 27.53vh;
+}
+
+.food-f img {
+    left: 402.29vh;
+    top: 27.21vh;
+    height: 29.29vh;
+}
+
+.food-g img {
+    left: 404.37vh;
+    top: 30.27vh;
+    height: 29.74vh;
+}
+
+.food-h img {
+    left: 410.21vh;
+    top: 29.08vh;
+    height: 27.41vh;
+}
+
+.food-i img {
+    left: 401.72vh;
+    top: 28.43vh;
+    height: 28.06vh;
+}
+
+.food-j img {
+    left: 410.33vh;
+    top: 27.9vh;
+    height: 28.59vh;
+}
+
+.food-k img {
+    left: 401.51vh;
+    top: 26.76vh;
+    height: 29.74vh;
+}
+
+.food-l img {
+    left: 405.84vh;
+    top: 28.02vh;
+    height: 28.47vh;
+}
+
+.food-m img {
+    left: 407.56vh;
+    top: 28.19vh;
+    height: 28.31vh;
+}
+
+.food-n img {
+    left: 411.85vh;
+    top: 29.78vh;
+    height: 26.72vh;
+}
+
+.food-o img {
+    left: 406.17vh;
+    top: 29.62vh;
+    height: 26.92vh;
+}
+
+.food-p img {
+    left: 405.07vh;
+    top: 28.92vh;
+    height: 27.57vh;
+}
+
+.food-q img {
+    left: 402.9vh;
+    top: 33.74vh;
+    height: 22.92vh;
+}
+
+.food-r img {
+    left: 406.94vh;
+    top: 28.96vh;
+    height: 27.57vh;
+}
+
+.food-s img {
+    left: 405.92vh;
+    top: 32.15vh;
+    height: 27.94vh;
+}
+
+.food-t img {
+    left: 405.35vh;
+    top: 30.68vh;
+    height: 25.86vh;
+}
+
+.food-u img {
+    left: 409.8vh;
+    top: 31.13vh;
+    height: 28.88vh;
+}
+
+.food-v img {
+    left: 406.29vh;
+    top: 28.27vh;
+    height: 28.23vh;
+}
+
+.food-w img {
+    left: 403.59vh;
+    top: 30.39vh;
+    height: 26.1vh;
+}
+
+.food-x img {
+    left: 404.98vh;
+    top: 28.64vh;
+    height: 27.94vh;
+}
+
+.food-y img {
+    left: 408.74vh;
+    top: 29.82vh;
+    height: 30.19vh;
+}
+
+.food-z img {
+    left: 405.47vh;
+    top: 28.19vh;
+    height: 28.31vh;
+}
+
+@keyframes food-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.cloud-four {
+    position: absolute;
+    height: 13vh;
+    left: 505vh;
+    top: 16vh;
+    pointer-events: none;
+    animation: cloud-fourDrift 60s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-fourDrift {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(500px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.tree-two {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.tree-two-leaves {
+    position: absolute;
+    width: auto;
+    height: 17vh;
+    left: 523vh;
+    top: 28vh;
+    pointer-events: none;
+    transform-origin: 50% 90%;
+    animation: tree-sway 3s ease-in-out infinite alternate;
+}
+
+.tester-sign {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.tester-sign-lights {
+    position: absolute;
+    width: auto;
+    left: 559.11vh;
+    top: 25.9vh;
+    height: 37.83vh;
+    pointer-events: none;
+    animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
+}
+
+.rainbow {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.go-button {
+    position: absolute;
+    width: auto;
+    height: 27vh;
+    left: 640vh;
+    top: 52vh;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.4s ease-in-out;
+}
+
+.go-button:hover {
+    transform: scale(1.15);
+}
+
+.tester-input {
+    position: absolute;
+    left: 566vh;
+    top: 43vh;
+
+    width: 80vh;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-family: "Crescent";
+    font-size: 7vh;
+    color: #231f20;
+    text-align: center;
+
+    z-index: 11;
+
+    font-variation-settings: "MOON" 0;
+}
+
+.tester-input.animate {
+    animation-name: font-animation;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+}
+
+.tester-input::placeholder {
+    color: #f4e2e1;
+    opacity: 0.5;
+}
+
+.diner {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.diner-lights {
+    position: absolute;
+    width: auto;
+    left: 715.6vh;
+    top: 12.17vh;
+    height: 18.14vh;
+    pointer-events: none;
+    animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
+}
+
+.cloud-five {
+    position: absolute;
+    height: 15vh;
+    left: 760vh;
+    top: 20vh;
+    pointer-events: none;
+    animation: cloud-fiveDrift 30s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-fiveDrift {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-300px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.tree-three {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.tree-three-leaves {
+    position: absolute;
+    width: auto;
+    height: 22vh;
+    left: 786vh;
+    top: 20vh;
+    pointer-events: none;
+    transform-origin: 50% 90%;
+    animation: tree-sway 3s ease-in-out infinite alternate;
+}
+
+.tree-four {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.tree-four-leaves {
+    position: absolute;
+    width: auto;
+    height: 17vh;
+    left: 816vh;
+    top: 40vh;
+    pointer-events: none;
+    transform-origin: 50% 90%;
+    animation: tree-sway 3s ease-in-out infinite alternate;
+}
+
+.cloud-six {
+    position: absolute;
+    height: 9vh;
+    left: 800vh;
+    top: 6vh;
+    pointer-events: none;
+    animation: cloud-sixDrift 10s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-sixDrift {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(100px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.dorothy-sign {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.dorothy-sign-lights {
+    position: absolute;
+    width: auto;
+    left: 863.85vh;
+    top: 32.27vh;
+    height: 39.3vh;
+    pointer-events: none;
+    animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
+}
+
+.dorothy-title {
+    font-size: 8.2vh;
+    color:#ffaed7;
+    -webkit-text-stroke: 1px #231f20;
+    text-shadow: -5px 3px 0px #231f20;
+
+    position: absolute;
+    left: 881vh;
+    top: 40.4vh;
+    width: 600px;
+
+    font-variation-settings: "MOON" 0;
+
+	animation-name: font-animation;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-timing-function: ease-in-out;
+	animation-direction: alternate;
+}
+
+.sun {
+    position: absolute;
+    width: auto;
+    left: 959.68vh;
+    top: 9.44vh;
+    height: 19.85vh;
+    pointer-events: none; 
+
+    animation: sun-rise 10s ease-in-out infinite alternate;
+}
+
+@keyframes sun-rise {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(100px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.bye-sign {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none; 
+}
+
+.bye-sign-lights {
+    position: absolute;
+    width: auto;
+    left: 1025.94vh;
+    top: 25.08vh;
+    height: 52.45vh;
+    pointer-events: none;
+    animation: sign-lightFlash 1.5s ease-in-out infinite alternate;   
+}
+
+.vertical-bye span {
+    display: block;
+}
+
+.vertical-bye {
+    font-size: 14vh;
+    color:#ff9000;
+    -webkit-text-stroke: 1px #231f20;
+    text-shadow: -5px 3px 0px #231f20;
+
+    position: absolute;
+    left: 1034.3vh;
+    top: 27vh;
+    width: 600px;
+
+    font-variation-settings: "MOON" 0;
+
+	animation-name: font-animation;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-timing-function: ease-in-out;
+	animation-direction: alternate;
+}
+
+.rocket-shadow {
+    position: absolute;
+    width: auto;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.rocket {
+    position: absolute;
+    width: auto;
+    left: 1090.36vh;
+    top: 22.34vh;
+    height: 52.57vh;
+    pointer-events: none;
+
+    animation: rocket-fly 10s ease-in-out infinite alternate;
+}
+
+@keyframes rocket-fly {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-500px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.smoke {
+    position: fixed;
+    width: auto;
+    left: 3.8vh;
+    top: 80.11vh;
+    height: 10.87vh;
+    pointer-events: none;
+
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.smoke.show {
+    opacity: 1;
+}
+
+.car {
+
+    /* pointer-events: none tells the browser to let the mouse interactions pass through the car to the ufo that is underneath */
+    position: fixed;
+    width: auto;
+    left: 20.59vh;
+    top: 71.94vh;
+    height: 26.59vh;
+    z-index:10;
+    pointer-events: none;
+}
