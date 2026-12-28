@@ -1,3 +1,17 @@
+/* --u is 1% of the scene's height. Desktop: 1% of screen height.
+   Narrow phones: limited by width, so signs still fit on screen. */
+:root {
+    --screen-h: 100vh;
+    --u: min(1vh, 1vw);
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --screen-h: 100dvh;   /* excludes the phone's address bar */
+        --u: min(1dvh, 1vw);
+    }
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -15,18 +29,18 @@ body{
 
     font-family: Crescent;
     font-size: 30px;
-    min-height: 100vh;
+    min-height: var(--screen-h);
     background: linear-gradient(to bottom, #f06a5f, #f4af8a);
 }
 
 .scroll-container {
     
     /* vw means viewport width so 100vw = 100% of the visible browser width, making window as wide as the browser screen */
-    /* vh mean viewport height so 100vh = 100% of the visible browser height, making all my assets fill the screen vertically */
+    /* vh mean viewport height so calc(100 * var(--u)) = 100% of the visible browser height, making all my assets fill the screen vertically */
     /* overflow-x: auto allows horizontal scrolling if my assets exceeds the viewport width */
     /* overflow-y: hidden prevents verticall scrolling */
-    width: 100vw; 
-    height: 100vh;
+    width: 100%; 
+    height: var(--screen-h);
     overflow-x: auto;
     overflow-y: hidden;
 }
@@ -34,37 +48,38 @@ body{
 /* .cloud-container {
     position: absolute;
     width: 100%;
-    height: 100vh;
+    height: calc(100 * var(--u));
     overflow: hidden;
     pointer-events: none;
 } */
 
 .roadview {
-    width: 3000px;
-    height: 100vh;
+    width: calc(1152.6 * var(--u));
+    height: calc(100 * var(--u));
+    top: calc(var(--screen-h) - 100 * var(--u));
     position: relative;
 }
 
 .background {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .this-way-sign {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .this-way-sign-lights {
     position: absolute;
     width: auto;
-    left: 21.73vh;
-    top: 12.7vh;
-    height: 16.79vh;
+    left: calc(21.73 * var(--u));
+    top: calc(12.7 * var(--u));
+    height: calc(16.79 * var(--u));
     pointer-events: none;
     animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
 }
@@ -82,16 +97,16 @@ body{
 .tree-one {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .tree-one-leaves {
     position: absolute;
     width: auto;
-    height: 17vh;
-    left: 62vh;
-    top: 40vh;
+    height: calc(17 * var(--u));
+    left: calc(62 * var(--u));
+    top: calc(40 * var(--u));
     pointer-events: none;
     transform-origin: 50% 90%;
     animation: tree-sway 3s ease-in-out infinite alternate;
@@ -109,9 +124,9 @@ body{
 
 .cloud-one {
     position: absolute;
-    height: 12vh;
-    left: 50vh;
-    top: 8vh;
+    height: calc(12 * var(--u));
+    left: calc(50 * var(--u));
+    top: calc(8 * var(--u));
     pointer-events: none;
     animation: cloud-oneDrift 60s ease-in-out infinite alternate;
 }
@@ -121,7 +136,7 @@ body{
         transform: translateX(0);
     }
     50% {
-        transform: translateX(-500px);
+        transform: translateX(calc(-62.5 * var(--u)));
     }
     100% {
         transform: translateX(0);
@@ -130,9 +145,9 @@ body{
 
 .cloud-two {
     position: absolute;
-    height: 14vh;
-    left: 78vh;
-    top: 12vh;
+    height: calc(14 * var(--u));
+    left: calc(78 * var(--u));
+    top: calc(12 * var(--u));
     pointer-events: none;
     animation: cloud-twoDrift 20s ease-in-out infinite alternate;
 }
@@ -142,7 +157,7 @@ body{
         transform: translateX(0);
     }
     50% {
-        transform: translateX(-100px);
+        transform: translateX(calc(-12.5 * var(--u)));
     }
     100% {
         transform: translateX(0);
@@ -152,30 +167,30 @@ body{
 .description-sign {
     position: absolute;
     width: auto;
-    height: 100vh; 
+    height: calc(100 * var(--u)); 
     pointer-events: none;
 }
 
 .description-sign-lights {
     position: absolute;
     width: auto;
-    left: 112.34vh;
-    top: 12.21vh;
-    height: 64.01vh; 
+    left: calc(112.34 * var(--u));
+    top: calc(12.21 * var(--u));
+    height: calc(64.01 * var(--u)); 
     pointer-events: none;
     animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
 }
 
 .crescent-title {
-    font-size: 10vh;
+    font-size: calc(10 * var(--u));
     color:#597eea;
     -webkit-text-stroke: 1px #231f20;
-    text-shadow: -5px 3px 0px #231f20;
+    text-shadow: calc(-0.625 * var(--u)) calc(0.375 * var(--u)) 0 #231f20;
 
     position: absolute;
-    left: 196.8vh;
-    top: 11vh;
-    width: 600px;
+    left: calc(196.8 * var(--u));
+    top: calc(11 * var(--u));
+    width: max-content;
 
     font-variation-settings: "MOON" 0;
 
@@ -203,9 +218,9 @@ body{
 .ufo {
     position: absolute;
     width: auto;
-    height: 23vh;
-    left: 293.8vh;
-    top: 5.1vh;
+    height: calc(23 * var(--u));
+    left: calc(293.8 * var(--u));
+    top: calc(5.1 * var(--u));
     z-index: 4;
     cursor: pointer;
 }
@@ -213,9 +228,9 @@ body{
 .ufo-light {
     position: absolute;
     width: auto;
-    left: 297.06vh;
-    top: 22.18vh;
-    height: 55.8vh;
+    left: calc(297.06 * var(--u));
+    top: calc(22.18 * var(--u));
+    height: calc(55.8 * var(--u));
     opacity: 1;
     z-index: 5;
     pointer-events: none;
@@ -225,9 +240,9 @@ body{
 .cow {
     position: absolute;
     width: auto;
-    left: 301.67vh;
-    top: 60.29vh;
-    height: 15.56vh;
+    left: calc(301.67 * var(--u));
+    top: calc(60.29 * var(--u));
+    height: calc(15.56 * var(--u));
     z-index: 6;
     pointer-events: none;
     animation: cowFloat 5s ease-in-out infinite;
@@ -245,7 +260,7 @@ body{
 }
 
 /* ~ selects the element that comes after the ufo, doesn't have to be right after */
-.ufo:hover ~ .cow {
+.ufo.on ~ .cow {
     /* animation: cowFloat 5s ease-in-out infinite; */
     animation-play-state: running;
 }
@@ -255,7 +270,7 @@ body{
         transform: translateY(0);
     }
     50% {
-        transform: translateY(-200px);
+        transform: translateY(calc(-25 * var(--u)));
     }
     100% {
         transform: translateY(0);
@@ -264,9 +279,9 @@ body{
 
 .cloud-three {
     position: absolute;
-    height: 16vh;
-    left: 347vh;
-    top: 20vh;
+    height: calc(16 * var(--u));
+    left: calc(347 * var(--u));
+    top: calc(20 * var(--u));
     pointer-events: none;
     animation: cloud-threeDrift 30s ease-in-out infinite alternate;
 }
@@ -276,7 +291,7 @@ body{
         transform: translateX(0);
     }
     50% {
-        transform: translateX(-500px);
+        transform: translateX(calc(-62.5 * var(--u)));
     }
     100% {
         transform: translateX(0);
@@ -286,16 +301,16 @@ body{
 .menu-billboard {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .menu-billboard-lights {
     position: absolute;
     width: auto;
-    left: 395.3vh;
-    top: 12.91vh;
-    height: 54.45vh;
+    left: calc(395.3 * var(--u));
+    top: calc(12.91 * var(--u));
+    height: calc(54.45 * var(--u));
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -304,35 +319,35 @@ body{
 .menu-sign {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .menu-sign-lights {
     position: absolute;
     width: auto;
-    left: 376.39vh;
-    top: 46.28vh;
-    height: 32.6vh;
+    left: calc(376.39 * var(--u));
+    top: calc(46.28 * var(--u));
+    height: calc(32.6 * var(--u));
     pointer-events: none;
     animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
 }
 
-.roadview:has(.alphabet span:hover) .menu-billboard-lights {
+.roadview:has(.alphabet span.picked) .menu-billboard-lights {
     opacity: 1;
 }
 
 .alphabet {
 
-    font-size: 7.2vh;
+    font-size: calc(7.2 * var(--u));
     color: #f4e2e1;
     -webkit-text-stroke: 1px #231f20;
-    text-shadow: -5px 3px 0px #231f20;
+    text-shadow: calc(-0.625 * var(--u)) calc(0.375 * var(--u)) 0 #231f20;
 
     position: absolute;
-    left: 453.7vh;
-    top: 22.8vh;
-    width: 600px;
+    left: calc(453.7 * var(--u));
+    top: calc(22.8 * var(--u));
+    width: max-content;
 
     display: flex;
     flex-direction: column;
@@ -346,7 +361,7 @@ body{
     transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.alphabet span:hover {
+.alphabet span.picked {
     transform: scale(1.3);
     color: #54d1d7;
 
@@ -360,7 +375,7 @@ body{
 .food-display {
     position: absolute;
     width: auto;
-    height: 100vh; 
+    height: calc(100 * var(--u)); 
     pointer-events: none;
     z-index: 20;
 }
@@ -382,159 +397,159 @@ body{
 
 /* each food cropped to its artwork */
 .food-a img {
-    left: 405.47vh;
-    top: 29.98vh;
-    height: 26.51vh;
+    left: calc(405.47 * var(--u));
+    top: calc(29.98 * var(--u));
+    height: calc(26.51 * var(--u));
 }
 
 .food-b img {
-    left: 405.39vh;
-    top: 28.64vh;
-    height: 27.9vh;
+    left: calc(405.39 * var(--u));
+    top: calc(28.64 * var(--u));
+    height: calc(27.9 * var(--u));
 }
 
 .food-c img {
-    left: 406.37vh;
-    top: 30.07vh;
-    height: 26.43vh;
+    left: calc(406.37 * var(--u));
+    top: calc(30.07 * var(--u));
+    height: calc(26.43 * var(--u));
 }
 
 .food-d img {
-    left: 406.0vh;
-    top: 27.66vh;
-    height: 28.84vh;
+    left: calc(406.0 * var(--u));
+    top: calc(27.66 * var(--u));
+    height: calc(28.84 * var(--u));
 }
 
 .food-e img {
-    left: 403.76vh;
-    top: 28.96vh;
-    height: 27.53vh;
+    left: calc(403.76 * var(--u));
+    top: calc(28.96 * var(--u));
+    height: calc(27.53 * var(--u));
 }
 
 .food-f img {
-    left: 402.29vh;
-    top: 27.21vh;
-    height: 29.29vh;
+    left: calc(402.29 * var(--u));
+    top: calc(27.21 * var(--u));
+    height: calc(29.29 * var(--u));
 }
 
 .food-g img {
-    left: 404.37vh;
-    top: 30.27vh;
-    height: 29.74vh;
+    left: calc(404.37 * var(--u));
+    top: calc(30.27 * var(--u));
+    height: calc(29.74 * var(--u));
 }
 
 .food-h img {
-    left: 410.21vh;
-    top: 29.08vh;
-    height: 27.41vh;
+    left: calc(410.21 * var(--u));
+    top: calc(29.08 * var(--u));
+    height: calc(27.41 * var(--u));
 }
 
 .food-i img {
-    left: 401.72vh;
-    top: 28.43vh;
-    height: 28.06vh;
+    left: calc(401.72 * var(--u));
+    top: calc(28.43 * var(--u));
+    height: calc(28.06 * var(--u));
 }
 
 .food-j img {
-    left: 410.33vh;
-    top: 27.9vh;
-    height: 28.59vh;
+    left: calc(410.33 * var(--u));
+    top: calc(27.9 * var(--u));
+    height: calc(28.59 * var(--u));
 }
 
 .food-k img {
-    left: 401.51vh;
-    top: 26.76vh;
-    height: 29.74vh;
+    left: calc(401.51 * var(--u));
+    top: calc(26.76 * var(--u));
+    height: calc(29.74 * var(--u));
 }
 
 .food-l img {
-    left: 405.84vh;
-    top: 28.02vh;
-    height: 28.47vh;
+    left: calc(405.84 * var(--u));
+    top: calc(28.02 * var(--u));
+    height: calc(28.47 * var(--u));
 }
 
 .food-m img {
-    left: 407.56vh;
-    top: 28.19vh;
-    height: 28.31vh;
+    left: calc(407.56 * var(--u));
+    top: calc(28.19 * var(--u));
+    height: calc(28.31 * var(--u));
 }
 
 .food-n img {
-    left: 411.85vh;
-    top: 29.78vh;
-    height: 26.72vh;
+    left: calc(411.85 * var(--u));
+    top: calc(29.78 * var(--u));
+    height: calc(26.72 * var(--u));
 }
 
 .food-o img {
-    left: 406.17vh;
-    top: 29.62vh;
-    height: 26.92vh;
+    left: calc(406.17 * var(--u));
+    top: calc(29.62 * var(--u));
+    height: calc(26.92 * var(--u));
 }
 
 .food-p img {
-    left: 405.07vh;
-    top: 28.92vh;
-    height: 27.57vh;
+    left: calc(405.07 * var(--u));
+    top: calc(28.92 * var(--u));
+    height: calc(27.57 * var(--u));
 }
 
 .food-q img {
-    left: 402.9vh;
-    top: 33.74vh;
-    height: 22.92vh;
+    left: calc(402.9 * var(--u));
+    top: calc(33.74 * var(--u));
+    height: calc(22.92 * var(--u));
 }
 
 .food-r img {
-    left: 406.94vh;
-    top: 28.96vh;
-    height: 27.57vh;
+    left: calc(406.94 * var(--u));
+    top: calc(28.96 * var(--u));
+    height: calc(27.57 * var(--u));
 }
 
 .food-s img {
-    left: 405.92vh;
-    top: 32.15vh;
-    height: 27.94vh;
+    left: calc(405.92 * var(--u));
+    top: calc(32.15 * var(--u));
+    height: calc(27.94 * var(--u));
 }
 
 .food-t img {
-    left: 405.35vh;
-    top: 30.68vh;
-    height: 25.86vh;
+    left: calc(405.35 * var(--u));
+    top: calc(30.68 * var(--u));
+    height: calc(25.86 * var(--u));
 }
 
 .food-u img {
-    left: 409.8vh;
-    top: 31.13vh;
-    height: 28.88vh;
+    left: calc(409.8 * var(--u));
+    top: calc(31.13 * var(--u));
+    height: calc(28.88 * var(--u));
 }
 
 .food-v img {
-    left: 406.29vh;
-    top: 28.27vh;
-    height: 28.23vh;
+    left: calc(406.29 * var(--u));
+    top: calc(28.27 * var(--u));
+    height: calc(28.23 * var(--u));
 }
 
 .food-w img {
-    left: 403.59vh;
-    top: 30.39vh;
-    height: 26.1vh;
+    left: calc(403.59 * var(--u));
+    top: calc(30.39 * var(--u));
+    height: calc(26.1 * var(--u));
 }
 
 .food-x img {
-    left: 404.98vh;
-    top: 28.64vh;
-    height: 27.94vh;
+    left: calc(404.98 * var(--u));
+    top: calc(28.64 * var(--u));
+    height: calc(27.94 * var(--u));
 }
 
 .food-y img {
-    left: 408.74vh;
-    top: 29.82vh;
-    height: 30.19vh;
+    left: calc(408.74 * var(--u));
+    top: calc(29.82 * var(--u));
+    height: calc(30.19 * var(--u));
 }
 
 .food-z img {
-    left: 405.47vh;
-    top: 28.19vh;
-    height: 28.31vh;
+    left: calc(405.47 * var(--u));
+    top: calc(28.19 * var(--u));
+    height: calc(28.31 * var(--u));
 }
 
 @keyframes food-appear {
@@ -549,9 +564,9 @@ body{
 
 .cloud-four {
     position: absolute;
-    height: 13vh;
-    left: 505vh;
-    top: 16vh;
+    height: calc(13 * var(--u));
+    left: calc(505 * var(--u));
+    top: calc(16 * var(--u));
     pointer-events: none;
     animation: cloud-fourDrift 60s ease-in-out infinite alternate;
 }
@@ -561,7 +576,7 @@ body{
         transform: translateX(0);
     }
     50% {
-        transform: translateX(500px);
+        transform: translateX(calc(62.5 * var(--u)));
     }
     100% {
         transform: translateX(0);
@@ -571,16 +586,16 @@ body{
 .tree-two {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .tree-two-leaves {
     position: absolute;
     width: auto;
-    height: 17vh;
-    left: 523vh;
-    top: 28vh;
+    height: calc(17 * var(--u));
+    left: calc(523 * var(--u));
+    top: calc(28 * var(--u));
     pointer-events: none;
     transform-origin: 50% 90%;
     animation: tree-sway 3s ease-in-out infinite alternate;
@@ -589,16 +604,16 @@ body{
 .tester-sign {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .tester-sign-lights {
     position: absolute;
     width: auto;
-    left: 559.11vh;
-    top: 25.9vh;
-    height: 37.83vh;
+    left: calc(559.11 * var(--u));
+    top: calc(25.9 * var(--u));
+    height: calc(37.83 * var(--u));
     pointer-events: none;
     animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
 }
@@ -606,37 +621,43 @@ body{
 .rainbow {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .go-button {
     position: absolute;
     width: auto;
-    height: 27vh;
-    left: 640vh;
-    top: 52vh;
+    height: calc(27 * var(--u));
+    left: calc(640 * var(--u));
+    top: calc(52 * var(--u));
     pointer-events: auto;
     cursor: pointer;
     transition: transform 0.4s ease-in-out;
 }
 
-.go-button:hover {
+@media (hover: hover) {
+    .go-button:hover {
+        transform: scale(1.15);
+    }
+}
+
+.go-button:active {
     transform: scale(1.15);
 }
 
 .tester-input {
     position: absolute;
-    left: 566vh;
-    top: 43vh;
+    left: calc(566 * var(--u));
+    top: calc(43 * var(--u));
 
-    width: 80vh;
+    width: calc(80 * var(--u));
     background: transparent;
     border: none;
     outline: none;
 
     font-family: "Crescent";
-    font-size: 7vh;
+    font-size: calc(7 * var(--u));
     color: #231f20;
     text-align: center;
 
@@ -663,25 +684,25 @@ body{
 .diner {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .diner-lights {
     position: absolute;
     width: auto;
-    left: 715.6vh;
-    top: 12.17vh;
-    height: 18.14vh;
+    left: calc(715.6 * var(--u));
+    top: calc(12.17 * var(--u));
+    height: calc(18.14 * var(--u));
     pointer-events: none;
     animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
 }
 
 .cloud-five {
     position: absolute;
-    height: 15vh;
-    left: 760vh;
-    top: 20vh;
+    height: calc(15 * var(--u));
+    left: calc(760 * var(--u));
+    top: calc(20 * var(--u));
     pointer-events: none;
     animation: cloud-fiveDrift 30s ease-in-out infinite alternate;
 }
@@ -691,7 +712,7 @@ body{
         transform: translateX(0);
     }
     50% {
-        transform: translateX(-300px);
+        transform: translateX(calc(-37.5 * var(--u)));
     }
     100% {
         transform: translateX(0);
@@ -701,16 +722,16 @@ body{
 .tree-three {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .tree-three-leaves {
     position: absolute;
     width: auto;
-    height: 22vh;
-    left: 786vh;
-    top: 20vh;
+    height: calc(22 * var(--u));
+    left: calc(786 * var(--u));
+    top: calc(20 * var(--u));
     pointer-events: none;
     transform-origin: 50% 90%;
     animation: tree-sway 3s ease-in-out infinite alternate;
@@ -719,16 +740,16 @@ body{
 .tree-four {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .tree-four-leaves {
     position: absolute;
     width: auto;
-    height: 17vh;
-    left: 816vh;
-    top: 40vh;
+    height: calc(17 * var(--u));
+    left: calc(816 * var(--u));
+    top: calc(40 * var(--u));
     pointer-events: none;
     transform-origin: 50% 90%;
     animation: tree-sway 3s ease-in-out infinite alternate;
@@ -736,9 +757,9 @@ body{
 
 .cloud-six {
     position: absolute;
-    height: 9vh;
-    left: 800vh;
-    top: 6vh;
+    height: calc(9 * var(--u));
+    left: calc(800 * var(--u));
+    top: calc(6 * var(--u));
     pointer-events: none;
     animation: cloud-sixDrift 10s ease-in-out infinite alternate;
 }
@@ -748,7 +769,7 @@ body{
         transform: translateX(0);
     }
     50% {
-        transform: translateX(100px);
+        transform: translateX(calc(12.5 * var(--u)));
     }
     100% {
         transform: translateX(0);
@@ -758,30 +779,30 @@ body{
 .dorothy-sign {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .dorothy-sign-lights {
     position: absolute;
     width: auto;
-    left: 863.85vh;
-    top: 32.27vh;
-    height: 39.3vh;
+    left: calc(863.85 * var(--u));
+    top: calc(32.27 * var(--u));
+    height: calc(39.3 * var(--u));
     pointer-events: none;
     animation: sign-lightFlash 1.5s ease-in-out infinite alternate;
 }
 
 .dorothy-title {
-    font-size: 8.2vh;
+    font-size: calc(8.2 * var(--u));
     color:#ffaed7;
     -webkit-text-stroke: 1px #231f20;
-    text-shadow: -5px 3px 0px #231f20;
+    text-shadow: calc(-0.625 * var(--u)) calc(0.375 * var(--u)) 0 #231f20;
 
     position: absolute;
-    left: 881vh;
-    top: 40.4vh;
-    width: 600px;
+    left: calc(881 * var(--u));
+    top: calc(40.4 * var(--u));
+    width: max-content;
 
     font-variation-settings: "MOON" 0;
 
@@ -795,9 +816,9 @@ body{
 .sun {
     position: absolute;
     width: auto;
-    left: 959.68vh;
-    top: 9.44vh;
-    height: 19.85vh;
+    left: calc(959.68 * var(--u));
+    top: calc(9.44 * var(--u));
+    height: calc(19.85 * var(--u));
     pointer-events: none; 
 
     animation: sun-rise 10s ease-in-out infinite alternate;
@@ -808,7 +829,7 @@ body{
         transform: translateY(0);
     }
     50% {
-        transform: translateY(100px);
+        transform: translateY(calc(12.5 * var(--u)));
     }
     100% {
         transform: translateY(0);
@@ -818,16 +839,16 @@ body{
 .bye-sign {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none; 
 }
 
 .bye-sign-lights {
     position: absolute;
     width: auto;
-    left: 1025.94vh;
-    top: 25.08vh;
-    height: 52.45vh;
+    left: calc(1025.94 * var(--u));
+    top: calc(25.08 * var(--u));
+    height: calc(52.45 * var(--u));
     pointer-events: none;
     animation: sign-lightFlash 1.5s ease-in-out infinite alternate;   
 }
@@ -837,15 +858,15 @@ body{
 }
 
 .vertical-bye {
-    font-size: 14vh;
+    font-size: calc(14 * var(--u));
     color:#ff9000;
     -webkit-text-stroke: 1px #231f20;
-    text-shadow: -5px 3px 0px #231f20;
+    text-shadow: calc(-0.625 * var(--u)) calc(0.375 * var(--u)) 0 #231f20;
 
     position: absolute;
-    left: 1034.3vh;
-    top: 27vh;
-    width: 600px;
+    left: calc(1034.3 * var(--u));
+    top: calc(27 * var(--u));
+    width: max-content;
 
     font-variation-settings: "MOON" 0;
 
@@ -859,16 +880,16 @@ body{
 .rocket-shadow {
     position: absolute;
     width: auto;
-    height: 100vh;
+    height: calc(100 * var(--u));
     pointer-events: none;
 }
 
 .rocket {
     position: absolute;
     width: auto;
-    left: 1090.36vh;
-    top: 22.34vh;
-    height: 52.57vh;
+    left: calc(1090.36 * var(--u));
+    top: calc(22.34 * var(--u));
+    height: calc(52.57 * var(--u));
     pointer-events: none;
 
     animation: rocket-fly 10s ease-in-out infinite alternate;
@@ -879,7 +900,7 @@ body{
         transform: translateY(0);
     }
     50% {
-        transform: translateY(-500px);
+        transform: translateY(calc(-62.5 * var(--u)));
     }
     100% {
         transform: translateY(0);
@@ -889,9 +910,9 @@ body{
 .smoke {
     position: fixed;
     width: auto;
-    left: 3.8vh;
-    top: 80.11vh;
-    height: 10.87vh;
+    left: calc(3.8 * var(--u));
+    bottom: calc(9.02 * var(--u));
+    height: calc(10.87 * var(--u));
     pointer-events: none;
 
     opacity: 0;
@@ -907,9 +928,18 @@ body{
     /* pointer-events: none tells the browser to let the mouse interactions pass through the car to the ufo that is underneath */
     position: fixed;
     width: auto;
-    left: 20.59vh;
-    top: 71.94vh;
-    height: 26.59vh;
+    left: calc(20.59 * var(--u));
+    bottom: calc(1.47 * var(--u));
+    height: calc(26.59 * var(--u));
     z-index:10;
     pointer-events: none;
+}
+
+/* stop double-tap zoom and tap flashes on the interactive bits */
+.alphabet span, .ufo, .go-button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
 }

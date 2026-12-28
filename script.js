@@ -30,7 +30,10 @@ document.querySelector(".food-a").classList.add("active");
 
 // When a letter is hovered
 letters.forEach(letter => {
-    letter.addEventListener("mouseenter", () => {
+    const pick = () => {
+
+        letters.forEach(l => l.classList.remove("picked"));
+        letter.classList.add("picked");
 
         // Remove the previous food
         foods.forEach(food => {
@@ -46,7 +49,30 @@ letters.forEach(letter => {
         if (selectedFood) {
             selectedFood.classList.add("active");
         }
+    };
+
+    // mouse hover on desktop, tap on phones
+    letter.addEventListener("pointerenter", pick);
+    letter.addEventListener("click", pick);
+});
+
+// mouse leaving a letter turns it back off (a tapped letter stays on)
+letters.forEach(letter => {
+    letter.addEventListener("pointerleave", e => {
+        if (e.pointerType === "mouse") letter.classList.remove("picked");
     });
+});
+
+// UFO: hover on desktop, tap to start/stop on phones
+const ufo = document.querySelector(".ufo");
+ufo.addEventListener("pointerenter", e => {
+    if (e.pointerType === "mouse") ufo.classList.add("on");
+});
+ufo.addEventListener("pointerleave", e => {
+    if (e.pointerType === "mouse") ufo.classList.remove("on");
+});
+ufo.addEventListener("pointerup", e => {
+    if (e.pointerType !== "mouse") ufo.classList.toggle("on");
 });
 
 const testerInput = document.querySelector(".tester-input");
@@ -66,4 +92,3 @@ goButton.addEventListener("click", () => {
 testerInput.addEventListener("input", () => {
     testerInput.classList.remove("animate");
 });
-
