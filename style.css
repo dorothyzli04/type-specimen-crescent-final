@@ -943,3 +943,17 @@ body{
     -webkit-user-select: none;
     cursor: pointer;
 }
+
+/* phone portrait only: smaller car and smoke so the whole car fits */
+@media (orientation: portrait) and (max-width: 1024px) {
+    .car {
+        left: calc(16.4 * var(--u));
+        height: calc(22.9 * var(--u));
+    }
+
+    .smoke {
+        left: calc(2 * var(--u));
+        bottom: calc(8 * var(--u));
+        height: calc(9.35 * var(--u));
+    }
+}
